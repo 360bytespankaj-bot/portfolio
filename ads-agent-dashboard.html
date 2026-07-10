@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ads Agent — SaaS/B2B Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #16161f;
+    --border: #1e1e2e;
+    --border2: #2a2a3e;
+    --accent: #7c6af7;
+    --accent2: #a78bfa;
+    --accent3: #c4b5fd;
+    --green: #22c55e;
+    --orange: #f97316;
+    --pink: #ec4899;
+    --cyan: #06b6d4;
+    --yellow: #eab308;
+    --red: #ef4444;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --meta: #1877f2;
+    --google: #4285f4;
+    --linkedin: #0077b5;
+    --tiktok: #ff0050;
+    --snapchat: #fffc00;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0d0d1a 0%, #13131f 50%, #0d0d1a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    box-shadow: 0 0 20px rgba(124,106,247,0.4);
+  }
+
+  .logo-text h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  .logo-text p {
+    font-size: 12px;
+    color: var(--text3);
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 2px;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-saas { background: rgba(124,106,247,0.15); color: var(--accent2); border: 1px solid rgba(124,106,247,0.3); }
+  .badge-b2b { background: rgba(34,197,94,0.1); color: var(--green); border: 1px solid rgba(34,197,94,0.3); }
+
+  .invoke-pill {
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent3);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .invoke-pill:hover { background: var(--border2); border-color: var(--accent); }
+
+  /* ── MAIN ── */
+  main { padding: 40px 48px; max-width: 1400px; margin: 0 auto; }
+
+  /* ── HERO STATS ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .stat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--platform-color, var(--accent));
+    opacity: 0.8;
+  }
+
+  .stat-card:hover { border-color: var(--border2); }
+
+  .stat-platform {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .platform-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--platform-color, var(--accent));
+    box-shadow: 0 0 8px var(--platform-color, var(--accent));
+  }
+
+  .stat-label { font-size: 11px; color: var(--text3); }
+
+  .stat-benchmarks {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .benchmark-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+  }
+
+  .benchmark-label { color: var(--text3); }
+  .benchmark-value { color: var(--text); font-weight: 500; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+  .benchmark-good { color: var(--green); }
+
+  /* ── SECTION TITLE ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── COMMAND GRID ── */
+  .command-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .command-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .command-card:hover {
+    border-color: var(--accent);
+    background: var(--bg3);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(124,106,247,0.1);
+  }
+
+  .command-card:hover .copy-hint { opacity: 1; }
+
+  .copy-hint {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    opacity: 0;
+    transition: opacity 0.2s;
+    font-size: 10px;
+    color: var(--text3);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .cmd-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .cmd-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .cmd-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .cmd-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    background: rgba(124,106,247,0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .cmd-desc {
+    font-size: 12px;
+    color: var(--text3);
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+
+  .cmd-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .tag {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 500;
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    color: var(--text3);
+  }
+
+  /* ── PLATFORM GRID ── */
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .platform-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .platform-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--p-color);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .platform-card:hover {
+    border-color: var(--p-color);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+
+  .platform-card:hover::after { opacity: 1; }
+
+  .platform-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    font-size: 20px;
+    font-weight: 900;
+  }
+
+  .platform-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .platform-cmd {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    background: var(--bg);
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+
+  .platform-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    text-align: left;
+  }
+
+  .metric-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+  }
+
+  .metric-key { color: var(--text3); }
+  .metric-val { color: var(--text2); font-family: 'JetBrains Mono', monospace; }
+
+  /* ── WORKFLOW ── */
+  .workflow-row {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 0;
+    margin-bottom: 40px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .workflow-step {
+    padding: 20px 16px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .workflow-step:last-child { border-right: none; }
+  .workflow-step:hover { background: var(--bg3); }
+
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(124,106,247,0.15);
+    border: 1px solid rgba(124,106,247,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent2);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .step-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text2);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .step-desc {
+    font-size: 10px;
+    color: var(--text3);
+    line-height: 1.4;
+  }
+
+  /* ── QUICK COPY TABLE ── */
+  .copy-table {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 40px;
+  }
+
+  .copy-table-header {
+    padding: 14px 20px;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 16px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .copy-table-row {
+    padding: 12px 20px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 16px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+    cursor: pointer;
+    align-items: center;
+  }
+
+  .copy-table-row:last-child { border-bottom: none; }
+  .copy-table-row:hover { background: var(--bg3); }
+
+  .copy-table-row:hover .row-command { color: var(--accent2); }
+
+  .row-command {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    transition: color 0.15s;
+  }
+
+  .row-desc {
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--bg3);
+    border: 1px solid var(--green);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 12px;
+    color: var(--green);
+    font-family: 'JetBrains Mono', monospace;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+
+  .footer-left {
+    font-size: 12px;
+    color: var(--text3);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .footer-right {
+    display: flex;
+    gap: 8px;
+  }
+
+  .footer-tag {
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 500;
+    background: rgba(124,106,247,0.08);
+    color: var(--text3);
+    border: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">A</div>
+    <div class="logo-text">
+      <h1>Ads Agent</h1>
+      <p>/ads-agent · SaaS/B2B Paid Advertising</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="badge badge-saas">SaaS / B2B</span>
+    <span class="badge badge-b2b">5 Platforms</span>
+    <button class="invoke-pill" onclick="copyCmd('/ads-agent')">
+      /ads-agent ↗
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- PLATFORM BENCHMARKS -->
+  <div class="section-header">
+    <span class="section-title">Platform Benchmarks — SaaS B2B</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card" style="--platform-color: #1877f2">
+      <div class="stat-platform"><div class="platform-dot" style="--platform-color:#1877f2"></div>Meta Ads</div>
+      <div class="stat-benchmarks">
+        <div class="benchmark-item"><span class="benchmark-label">CTR</span><span class="benchmark-value benchmark-good">1.5%+</span></div>
+        <div class="benchmark-item"><span class="benchmark-label">CPC</span><span class="benchmark-value">$2 – $6</span></div>
+        <div class="benchmark-item"><span class="benchmark-label">CPL</span><span class="benchmark-value">$30 – $80</span></div>
+        <div class="benchmark-item"><span class="benchmark-label">ROAS</span><span class="benchmark-value benchmark-good">3 – 5x</span></div>
+      </div>
+    </div>
+    <div class="stat-card" style="--platform-color: #4285f4">
+      <div class="stat-platform"><div class="platform-dot" style="--platform-color:#4285f4"></div>Google Ads</div>
+      <div class="stat-benchmarks">
+        <div class="benchmark-item"><span class="benchmark-label">CTR</span><span class="benchmark-value benchmark-good">5%+</span></div>
+        <div class="benchmark-item"><span class="benchmark-label">CPC</span><span class="benchmark-value">$3 – $8</span></div>
+        <div class="benchmark-item"><span class="benchmark-label">CPL</span><span class="benchmark-value">$25 – $70</span></div>
+        <div class="benchmark-item"><span class="benchmark-label">ROAS</span><span class="benchmark-value benchmark-good">4 – 8x</span></div>
+      </div>
+    </div>
+    <div class="stat-card" style="--platform-color: #0077b5">
+      <div class="stat-platform"><div class="platform-dot" style="--platform-color:#0077b5"></div>LinkedIn</div>
+      <div class="stat-benchmarks">
+        <div class="benchmark-item"><span class="benchmark-label">CTR</span><span class="benchmark-value benchmark-good">0.45%+</span></div>
+        <div class="benchmark-item"><span class="benchmark-label">CPC</span><span class="benchmark-value">$6 – $15</span></div>
+        <div class="benchmark-item"><span class="benchmark-label">CPL</span><span class="benchmark-value">$60 – $200</span></div>
+        <div class="benchmark-item"><span class="benchmark-label">ROAS</span><span class="benchmark-value">2 – 4x</span></div>
+      </div>
+    </div>
+    <div class="stat-card" style="--platform-color: #ff0050">
+      <div class="stat-platform"><div class="platform-dot" style="--platform-color:#ff0050"></div>TikTok Ads</div>
+      <div class="stat-benchmarks">
+        <div class="benchmark-item"><span class="benchmark-label">CTR</span><span class="benchmark-value benchmark-good">1.5%+</span></div>
+        <div class="benchmark-item"><span class="benchmark-label">CPC</span><span class="benchmark-value">$1 – $4</span></div>
+        <div class="benchmark-item"><span class="benchmark-label">CPL</span><span class="benchmark-value">$20 – $60</span></div>
+        <div class="benchmark-item"><span class="benchmark-label">ROAS</span><span class="benchmark-value">2 – 4x</span></div>
+      </div>
+    </div>
+    <div class="stat-card" style="--platform-color: #f5c300">
+      <div class="stat-platform"><div class="platform-dot" style="--platform-color:#f5c300"></div>Snapchat</div>
+      <div class="stat-benchmarks">
+        <div class="benchmark-item"><span class="benchmark-label">CTR</span><span class="benchmark-value benchmark-good">1.0%+</span></div>
+        <div class="benchmark-item"><span class="benchmark-label">CPC</span><span class="benchmark-value">$1 – $3</span></div>
+        <div class="benchmark-item"><span class="benchmark-label">CPL</span><span class="benchmark-value">$25 – $70</span></div>
+        <div class="benchmark-item"><span class="benchmark-label">ROAS</span><span class="benchmark-value">2 – 5x</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AGENT WORKFLOW -->
+  <div class="section-header">
+    <span class="section-title">Agent Workflow</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="workflow-row">
+    <div class="workflow-step">
+      <div class="step-num">1</div>
+      <div class="step-name">Intake</div>
+      <div class="step-desc">Product, audience, goal, UVP, budget</div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">2</div>
+      <div class="step-name">Strategy</div>
+      <div class="step-desc">3 messaging pillars + hook matrix</div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">3</div>
+      <div class="step-name">Copy</div>
+      <div class="step-desc">Platform-specific copy deck</div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">4</div>
+      <div class="step-name">Creative</div>
+      <div class="step-desc">Visual briefs + AI prompts</div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">5</div>
+      <div class="step-name">Target</div>
+      <div class="step-desc">Audience per platform</div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">6</div>
+      <div class="step-name">Budget</div>
+      <div class="step-desc">Allocation + bidding roadmap</div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">7</div>
+      <div class="step-name">A/B Test</div>
+      <div class="step-desc">3 tests per platform</div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">8</div>
+      <div class="step-name">Optimize</div>
+      <div class="step-desc">CPC · CPL · ROAS fixes</div>
+    </div>
+  </div>
+
+  <!-- COMMAND CARDS -->
+  <div class="section-header">
+    <span class="section-title">Commands</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="command-grid">
+
+    <div class="command-card" onclick="copyCmd('/ads-agent copy [your product]')">
+      <div class="copy-hint">📋 click to copy</div>
+      <div class="cmd-header">
+        <div class="cmd-icon" style="background:rgba(124,106,247,0.15)">✍️</div>
+        <div>
+          <div class="cmd-title">Ad Copy Generation</div>
+          <span class="cmd-code">/ads-agent copy</span>
+        </div>
+      </div>
+      <div class="cmd-desc">Full copy deck for all 5 platforms. 3 messaging pillars × platform-specific formats — RSA headlines, Meta primary text, LinkedIn intro, TikTok scripts, Snap ads.</div>
+      <div class="cmd-tags">
+        <span class="tag">15 RSA headlines</span>
+        <span class="tag">Meta 3 formats</span>
+        <span class="tag">LI Lead Gen Form</span>
+        <span class="tag">TikTok script</span>
+      </div>
+    </div>
+
+    <div class="command-card" onclick="copyCmd('/ads-agent creative [your product]')">
+      <div class="copy-hint">📋 click to copy</div>
+      <div class="cmd-header">
+        <div class="cmd-icon" style="background:rgba(236,72,153,0.15)">🎨</div>
+        <div>
+          <div class="cmd-title">Creative Briefs</div>
+          <span class="cmd-code">/ads-agent creative</span>
+        </div>
+      </div>
+      <div class="cmd-desc">Visual direction, AI image prompts (Midjourney/DALL-E/Firefly ready), second-by-second video scripts, and platform-native creative concepts per funnel stage.</div>
+      <div class="cmd-tags">
+        <span class="tag">AI prompts</span>
+        <span class="tag">Safe zones</span>
+        <span class="tag">Video scripts</span>
+        <span class="tag">6 formats</span>
+      </div>
+    </div>
+
+    <div class="command-card" onclick="copyCmd('/ads-agent optimize [paste your metrics]')">
+      <div class="copy-hint">📋 click to copy</div>
+      <div class="cmd-header">
+        <div class="cmd-icon" style="background:rgba(34,197,94,0.15)">📈</div>
+        <div>
+          <div class="cmd-title">Performance Optimization</div>
+          <span class="cmd-code">/ads-agent optimize</span>
+        </div>
+      </div>
+      <div class="cmd-desc">Paste your current CPC/CPL/ROAS and get a diagnosis table with exact fixes. Identifies root causes: creative fatigue, audience overlap, Quality Score issues, learning phase problems.</div>
+      <div class="cmd-tags">
+        <span class="tag">CPC reduction</span>
+        <span class="tag">CPL fixes</span>
+        <span class="tag">ROAS boost</span>
+        <span class="tag">QS improvement</span>
+      </div>
+    </div>
+
+    <div class="command-card" onclick="copyCmd('/ads-agent target [your product]')">
+      <div class="copy-hint">📋 click to copy</div>
+      <div class="cmd-header">
+        <div class="cmd-icon" style="background:rgba(6,182,212,0.15)">🎯</div>
+        <div>
+          <div class="cmd-title">Audience Targeting</div>
+          <span class="cmd-code">/ads-agent target</span>
+        </div>
+      </div>
+      <div class="cmd-desc">Cold / warm / lookalike / exclusion strategy for all 5 platforms. Job titles, company size, intent signals, CRM lookalikes, and retargeting window recommendations.</div>
+      <div class="cmd-tags">
+        <span class="tag">Cold audiences</span>
+        <span class="tag">Lookalikes</span>
+        <span class="tag">RLSA</span>
+        <span class="tag">ABM lists</span>
+      </div>
+    </div>
+
+    <div class="command-card" onclick="copyCmd('/ads-agent budget [monthly spend e.g. $5000]')">
+      <div class="copy-hint">📋 click to copy</div>
+      <div class="cmd-header">
+        <div class="cmd-icon" style="background:rgba(234,179,8,0.15)">💰</div>
+        <div>
+          <div class="cmd-title">Budget & Bidding</div>
+          <span class="cmd-code">/ads-agent budget</span>
+        </div>
+      </div>
+      <div class="cmd-desc">Platform allocation split, minimum viable spends, week-by-week bidding progression (from Maximize Clicks → Target CPA), and scaling triggers per platform.</div>
+      <div class="cmd-tags">
+        <span class="tag">35% Google</span>
+        <span class="tag">30% LinkedIn</span>
+        <span class="tag">Bid ladder</span>
+        <span class="tag">Scale triggers</span>
+      </div>
+    </div>
+
+    <div class="command-card" onclick="copyCmd('/ads-agent test [goal e.g. reduce CPL]')">
+      <div class="copy-hint">📋 click to copy</div>
+      <div class="cmd-header">
+        <div class="cmd-icon" style="background:rgba(249,115,22,0.15)">🧪</div>
+        <div>
+          <div class="cmd-title">A/B Test Roadmap</div>
+          <span class="cmd-code">/ads-agent test</span>
+        </div>
+      </div>
+      <div class="cmd-desc">3 prioritized tests per platform with hypothesis, control vs challenger, success metric, minimum sample size, duration, and kill triggers. Prioritized by impact: hook → offer → audience.</div>
+      <div class="cmd-tags">
+        <span class="tag">Hook testing</span>
+        <span class="tag">Offer testing</span>
+        <span class="tag">Sample size</span>
+        <span class="tag">Kill triggers</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PLATFORM DEEP-DIVE -->
+  <div class="section-header">
+    <span class="section-title">Platform Deep-Dives</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="platform-grid">
+
+    <div class="platform-card" style="--p-color:#1877f2" onclick="copyCmd('/ads-agent meta [your product]')">
+      <div class="platform-logo" style="background:rgba(24,119,242,0.15)">📘</div>
+      <div class="platform-name">Meta Ads</div>
+      <div class="platform-cmd">/ads-agent meta</div>
+      <div class="platform-metrics">
+        <div class="metric-row"><span class="metric-key">Formats</span><span class="metric-val">Feed·Reels·Carousel</span></div>
+        <div class="metric-row"><span class="metric-key">Includes</span><span class="metric-val">Lead Gen Form</span></div>
+        <div class="metric-row"><span class="metric-key">Copy</span><span class="metric-val">9 ads · 3 pillars</span></div>
+        <div class="metric-row"><span class="metric-key">Script</span><span class="metric-val">30s Reels script</span></div>
+      </div>
+    </div>
+
+    <div class="platform-card" style="--p-color:#4285f4" onclick="copyCmd('/ads-agent google [your product]')">
+      <div class="platform-logo" style="background:rgba(66,133,244,0.15)">🔍</div>
+      <div class="platform-name">Google Ads</div>
+      <div class="platform-cmd">/ads-agent google</div>
+      <div class="platform-metrics">
+        <div class="metric-row"><span class="metric-key">Format</span><span class="metric-val">RSA · PMax</span></div>
+        <div class="metric-row"><span class="metric-key">Headlines</span><span class="metric-val">15 per pillar</span></div>
+        <div class="metric-row"><span class="metric-key">Extensions</span><span class="metric-val">4 sitelinks + more</span></div>
+        <div class="metric-row"><span class="metric-key">Negatives</span><span class="metric-val">Pre-built list</span></div>
+      </div>
+    </div>
+
+    <div class="platform-card" style="--p-color:#0077b5" onclick="copyCmd('/ads-agent linkedin [your product]')">
+      <div class="platform-logo" style="background:rgba(0,119,181,0.15)">💼</div>
+      <div class="platform-name">LinkedIn</div>
+      <div class="platform-cmd">/ads-agent linkedin</div>
+      <div class="platform-metrics">
+        <div class="metric-row"><span class="metric-key">Format</span><span class="metric-val">Image·LGF·Conv</span></div>
+        <div class="metric-row"><span class="metric-key">Lead Gen</span><span class="metric-val">Form + fields</span></div>
+        <div class="metric-row"><span class="metric-key">ABM</span><span class="metric-val">Account strategy</span></div>
+        <div class="metric-row"><span class="metric-key">CPL</span><span class="metric-val">–40–60% via LGF</span></div>
+      </div>
+    </div>
+
+    <div class="platform-card" style="--p-color:#ff0050" onclick="copyCmd('/ads-agent tiktok [your product]')">
+      <div class="platform-logo" style="background:rgba(255,0,80,0.15)">🎵</div>
+      <div class="platform-name">TikTok</div>
+      <div class="platform-cmd">/ads-agent tiktok</div>
+      <div class="platform-metrics">
+        <div class="metric-row"><span class="metric-key">Format</span><span class="metric-val">In-Feed 9:16</span></div>
+        <div class="metric-row"><span class="metric-key">Hooks</span><span class="metric-val">3 variants/concept</span></div>
+        <div class="metric-row"><span class="metric-key">Smart+</span><span class="metric-val">Setup guide</span></div>
+        <div class="metric-row"><span class="metric-key">Refresh</span><span class="metric-val">Every 7 days</span></div>
+      </div>
+    </div>
+
+    <div class="platform-card" style="--p-color:#f5c300" onclick="copyCmd('/ads-agent snapchat [your product]')">
+      <div class="platform-logo" style="background:rgba(245,195,0,0.15)">👻</div>
+      <div class="platform-name">Snapchat</div>
+      <div class="platform-cmd">/ads-agent snapchat</div>
+      <div class="platform-metrics">
+        <div class="metric-row"><span class="metric-key">Format</span><span class="metric-val">Snap·Story·Collection</span></div>
+        <div class="metric-row"><span class="metric-key">Safe zone</span><span class="metric-val">1080×1420px</span></div>
+        <div class="metric-row"><span class="metric-key">CAPI</span><span class="metric-val">Setup checklist</span></div>
+        <div class="metric-row"><span class="metric-key">Match</span><span class="metric-val">CRM email upload</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- QUICK COPY TABLE -->
+  <div class="section-header">
+    <span class="section-title">All Commands — Click to Copy</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="copy-table">
+    <div class="copy-table-header">
+      <div>Command</div>
+      <div>What it generates</div>
+    </div>
+    <div class="copy-table-row" onclick="copyCmd('/ads-agent')">
+      <div class="row-command">/ads-agent</div>
+      <div class="row-desc">Show this dashboard in Claude Code terminal</div>
+    </div>
+    <div class="copy-table-row" onclick="copyCmd('/ads-agent copy [product description]')">
+      <div class="row-command">/ads-agent copy [product]</div>
+      <div class="row-desc">Full copy deck — Meta, Google (RSA + PMax), LinkedIn, TikTok scripts, Snapchat</div>
+    </div>
+    <div class="copy-table-row" onclick="copyCmd('/ads-agent creative [product description]')">
+      <div class="row-command">/ads-agent creative [product]</div>
+      <div class="row-desc">Visual briefs + AI image generation prompts for all platforms and formats</div>
+    </div>
+    <div class="copy-table-row" onclick="copyCmd('/ads-agent optimize [paste current CPC, CPL, ROAS]')">
+      <div class="row-command">/ads-agent optimize [metrics]</div>
+      <div class="row-desc">Diagnosis table + specific fixes for high CPC, high CPL, low ROAS</div>
+    </div>
+    <div class="copy-table-row" onclick="copyCmd('/ads-agent target [product description]')">
+      <div class="row-command">/ads-agent target [product]</div>
+      <div class="row-desc">Cold / warm / lookalike / exclusion audiences per platform with size estimates</div>
+    </div>
+    <div class="copy-table-row" onclick="copyCmd('/ads-agent budget 5000')">
+      <div class="row-command">/ads-agent budget [monthly $]</div>
+      <div class="row-desc">Platform allocation split, daily budgets, bidding ladder week-by-week</div>
+    </div>
+    <div class="copy-table-row" onclick="copyCmd('/ads-agent test [reduce CPL / increase ROAS]')">
+      <div class="row-command">/ads-agent test [goal]</div>
+      <div class="row-desc">A/B test roadmap — 3 tests per platform with hypothesis and sample sizes</div>
+    </div>
+    <div class="copy-table-row" onclick="copyCmd('/ads-agent meta [product description]')">
+      <div class="row-command">/ads-agent meta [product]</div>
+      <div class="row-desc">Meta deep-dive: 9 ads (3 pillars × 3 formats), Reels script, Lead Gen Form setup</div>
+    </div>
+    <div class="copy-table-row" onclick="copyCmd('/ads-agent google [product description]')">
+      <div class="row-command">/ads-agent google [product]</div>
+      <div class="row-desc">Google deep-dive: 3× RSA (45 headlines), PMax assets, extensions, negative list</div>
+    </div>
+    <div class="copy-table-row" onclick="copyCmd('/ads-agent linkedin [product description]')">
+      <div class="row-command">/ads-agent linkedin [product]</div>
+      <div class="row-desc">LinkedIn deep-dive: Single Image + Lead Gen Form + Conversation Ad + ABM strategy</div>
+    </div>
+    <div class="copy-table-row" onclick="copyCmd('/ads-agent tiktok [product description]')">
+      <div class="row-command">/ads-agent tiktok [product]</div>
+      <div class="row-desc">TikTok deep-dive: 3 full video scripts, 9 hook variants, Smart+ setup, pixel checklist</div>
+    </div>
+    <div class="copy-table-row" onclick="copyCmd('/ads-agent snapchat [product description]')">
+      <div class="row-command">/ads-agent snapchat [product]</div>
+      <div class="row-desc">Snapchat deep-dive: Snap + Story + Collection ads, CAPI setup, safe zone guide</div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-left">ads-agent v2.0 · ~/.claude/skills/ads-agent/SKILL.md</div>
+  <div class="footer-right">
+    <span class="footer-tag">Meta</span>
+    <span class="footer-tag">Google</span>
+    <span class="footer-tag">LinkedIn</span>
+    <span class="footer-tag">TikTok</span>
+    <span class="footer-tag">Snapchat</span>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Copied to clipboard</div>
+
+<script>
+  function copyCmd(cmd) {
+    navigator.clipboard.writeText(cmd).then(() => {
+      const toast = document.getElementById('toast');
+      toast.textContent = '✓ Copied: ' + cmd;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }).catch(() => {
+      // fallback
+      const el = document.createElement('textarea');
+      el.value = cmd;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      const toast = document.getElementById('toast');
+      toast.textContent = '✓ Copied: ' + cmd;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    });
+  }
+</script>
+
+</body>
+</html>
