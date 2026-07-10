@@ -186,6 +186,39 @@ body{background:var(--surface-white);color:var(--text-primary);cursor:none;overf
 .nav-email:hover{color:#000;}
 .nav-email:hover::after{transform:scaleX(1);}
 
+/* ── Mobile nav burger + menu ───────────────── */
+.nav-burger{
+  display:none;flex-direction:column;justify-content:center;align-items:center;
+  gap:5px;width:2.4rem;height:2.4rem;flex-shrink:0;
+  background:transparent;border:none;color:inherit;cursor:pointer;
+  position:relative;z-index:260;
+}
+.nav-burger span{
+  display:block;width:22px;height:2px;background:currentColor;border-radius:2px;
+  transition:transform .3s ease,opacity .3s ease;
+}
+.nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-burger.open span:nth-child(2){opacity:0;}
+.nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu-backdrop{
+  position:fixed;inset:0;z-index:240;background:rgba(0,0,0,.55);
+  opacity:0;pointer-events:none;transition:opacity .3s ease;
+}
+.mobile-menu-backdrop.open{opacity:1;pointer-events:auto;}
+.mobile-menu{
+  position:fixed;top:0;right:-100%;width:76vw;max-width:320px;height:100dvh;
+  background:#0a0a0a;z-index:250;
+  display:flex;flex-direction:column;justify-content:center;gap:1.5rem;
+  padding:2rem 2rem;transition:right .35s ease;
+  box-shadow:-20px 0 60px rgba(0,0,0,.4);
+}
+.mobile-menu.open{right:0;}
+.mm-link{
+  font-size:1.15rem;font-weight:700;letter-spacing:.02em;color:#fff;
+  text-decoration:none;padding-bottom:.9rem;border-bottom:1px solid rgba(255,255,255,.1);
+}
+.mm-link.mm-email{font-size:.8rem;font-weight:600;color:var(--accent);letter-spacing:.02em;border-bottom:none;margin-top:.5rem;word-break:break-all;}
+
 /* ── HERO ─────────────────────────────────── */
 #hero{
   position:relative;height:100vh;overflow:hidden;
@@ -989,14 +1022,18 @@ body{background:var(--surface-white);color:var(--text-primary);cursor:none;overf
 /* ── MOBILE ─────────────────────────────────── */
 @media(max-width:767px){
   .nav-links,.nav-email{display:none;}
+  .nav-burger{display:flex;}
   #hero{height:100svh;}
   .hero-social,.hero-cards{display:none;}
-  .hero-content{left:1.25rem;top:5rem;gap:.5rem;max-width:58vw;}
+  .hero-content{left:1.25rem;right:1.25rem;top:4.5rem;gap:.55rem;max-width:none;}
   .hero-name{white-space:normal;font-size:clamp(2rem,8.5vw,3.5rem);}
-  .hero-photo{width:72%;height:72svh;top:auto;bottom:0;right:0;}
+  .hero-photo{width:100%;height:34svh;top:auto;bottom:0;left:0;right:0;}
+  .hero-photo img{object-position:center 20%;}
   .hero-pills{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-top:.4rem;}
   .hero-pill{font-size:.62rem;padding:.32rem .5rem;}
   .hero-pill-dot{display:none;}
+  .hero-stats{gap:.5rem;}
+  .hero-stat{min-width:0;flex:1 1 calc(50% - .25rem);}
   #about{grid-template-columns:1fr;height:auto;}
   .about-photo-col{padding:3.5rem 1rem .5rem;flex-direction:row;align-items:flex-end;gap:.75rem;}
   .about-photo-wrap{flex:1;max-height:50vh;}
@@ -1018,6 +1055,13 @@ body{background:var(--surface-white);color:var(--text-primary);cursor:none;overf
   .footer-main{grid-template-columns:1fr;gap:3rem;}
   .pub-item{grid-template-columns:2rem minmax(0,1fr);}
   .pub-year{display:none;}
+  .proj-slide.active{grid-template-columns:1fr;min-height:auto;}
+  .proj-left{padding:2rem 1.25rem 0;gap:.85rem;}
+  .proj-right{padding:1rem 1.25rem 2.5rem;}
+  .proj-title{font-size:clamp(1.8rem,9vw,2.6rem);}
+  .proj-desc{max-width:100%;}
+  .proj-img-wrap img{max-height:42vh;}
+  .about-sig{display:none;}
 }
 @media(min-width:768px) and (max-width:1023px){
   .hero-content{left:3rem;top:18vh;max-width:40vw;}
@@ -1095,7 +1139,18 @@ body{background:var(--surface-white);color:var(--text-primary);cursor:none;overf
     <li><a href="#footer-sec">Contact</a></li>
   </ul>
   <a href="mailto:thakurpankaj0719@gmail.com" class="nav-email">thakurpankaj0719@gmail.com</a>
+  <button class="nav-burger" id="navBurger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+<div class="mobile-menu-backdrop" id="mobileMenuBackdrop"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mm-link">About</a>
+  <a href="#experience" class="mm-link">Experience</a>
+  <a href="#projects" class="mm-link">Projects</a>
+  <a href="#footer-sec" class="mm-link">Contact</a>
+  <a href="mailto:thakurpankaj0719@gmail.com" class="mm-link mm-email">thakurpankaj0719@gmail.com</a>
+</div>
 
 <!-- ── HERO ──────────────────────────────────── -->
 <section id="hero">
@@ -1860,6 +1915,28 @@ updateTime();setInterval(updateTime,1000);
 // ── Greeting
 const h=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'})).getHours();
 document.getElementById('greetText').textContent=h<12?'Good morning,':h<17?'Good afternoon,':'Good evening,';
+
+// ── Mobile nav menu
+const navBurger=document.getElementById('navBurger');
+const mobileMenu=document.getElementById('mobileMenu');
+const mobileMenuBackdrop=document.getElementById('mobileMenuBackdrop');
+function closeMobileMenu(){
+  navBurger.classList.remove('open');
+  navBurger.setAttribute('aria-expanded','false');
+  mobileMenu.classList.remove('open');
+  mobileMenuBackdrop.classList.remove('open');
+  document.body.style.overflow='';
+}
+navBurger.addEventListener('click',()=>{
+  const isOpen=!mobileMenu.classList.contains('open');
+  navBurger.classList.toggle('open',isOpen);
+  navBurger.setAttribute('aria-expanded',String(isOpen));
+  mobileMenu.classList.toggle('open',isOpen);
+  mobileMenuBackdrop.classList.toggle('open',isOpen);
+  document.body.style.overflow=isOpen?'hidden':'';
+});
+mobileMenuBackdrop.addEventListener('click',closeMobileMenu);
+document.querySelectorAll('.mm-link').forEach(a=>a.addEventListener('click',closeMobileMenu));
 
 // ── Navbar dark/light mode
 const nav=document.getElementById('mainNav');
