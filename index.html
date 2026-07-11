@@ -936,17 +936,6 @@ body{background:var(--surface-white);color:var(--text-primary);cursor:none;overf
 .footer-bot-r{display:flex;align-items:center;gap:1.2rem;}
 .built-with{font-size:.72rem;font-weight:500;letter-spacing:.1em;color:rgba(255,255,255,.34);text-transform:uppercase;text-align:right;line-height:1.6;}
 
-/* ── VOICE BTN ──────────────────────────────── */
-.vbtn{
-  position:fixed;bottom:28px;right:28px;z-index:300;
-  width:48px;height:48px;border-radius:50%;background:var(--accent);
-  border:none;cursor:none;display:flex;align-items:center;justify-content:center;
-  font-size:18px;box-shadow:0 0 24px rgba(247,147,30,.35);transition:transform .3s;
-}
-.vbtn:hover{transform:scale(1.1);}
-.vbtn.on{background:#e04444;animation:vp 1.2s ease infinite;}
-@keyframes vp{0%,100%{box-shadow:0 0 16px rgba(224,68,68,.3);}50%{box-shadow:0 0 44px rgba(224,68,68,.7);}}
-
 /* ── DESIGN POLISH — glow accents ───────────── */
 #experience::after{
   content:'';position:absolute;top:0;left:-10%;
@@ -1915,7 +1904,6 @@ body{background:var(--surface-white);color:var(--text-primary);cursor:none;overf
   </div>
 </section>
 
-<button class="vbtn" id="vbtn">🎙️</button>
 
 <script>
 // ── Experience ticker — duplicate entries for seamless loop
@@ -1984,24 +1972,6 @@ dots.forEach(d=>d.addEventListener('click',()=>goSlide(+d.dataset.i)));
 document.getElementById('pPrev').addEventListener('click',()=>goSlide((cur-1+TOTAL)%TOTAL));
 document.getElementById('pNext').addEventListener('click',()=>goSlide((cur+1)%TOTAL));
 setInterval(()=>goSlide((cur+1)%TOTAL),5000);
-
-// ── Voice intro
-const vb=document.getElementById('vbtn');
-let sp=false;
-const sc=`Hello. I am Pankaj Thakur, Senior Digital Marketing Manager and AI-Powered Growth Strategist with over 15 years delivering measurable growth across GCC, UK, USA, and India. I specialize in performance marketing, SEO, paid media, and building AI automation systems using Claude and n8n. I have driven 220 percent traffic growth, achieved 6 times ROAS, generated over 83 lakh rupees in revenue, and trained over 100 professionals. My AI agents work 24 by 7 so growth never sleeps. Let's connect and build something extraordinary together.`;
-vb.addEventListener('click',()=>{
-  if(!window.speechSynthesis)return;
-  if(sp){window.speechSynthesis.cancel();vb.classList.remove('on');vb.textContent='🎙️';sp=false;return;}
-  const u=new SpeechSynthesisUtterance(sc);
-  u.rate=.88;u.pitch=.95;
-  const vs=window.speechSynthesis.getVoices();
-  const v=vs.find(v=>v.name.includes('Daniel')||v.name.includes('UK English Male'))||vs.find(v=>v.lang.startsWith('en'));
-  if(v)u.voice=v;
-  u.onstart=()=>{sp=true;vb.classList.add('on');vb.textContent='⏹️';};
-  u.onend=u.onerror=()=>{sp=false;vb.classList.remove('on');vb.textContent='🎙️';};
-  window.speechSynthesis.speak(u);
-});
-window.speechSynthesis&&window.speechSynthesis.addEventListener('voiceschanged',()=>window.speechSynthesis.getVoices());
 
 // ── Video Intro (Cinematic style)
 const viMain = document.getElementById('viMain');
